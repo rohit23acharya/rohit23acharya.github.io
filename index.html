@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohit Acharya</title>
+<meta name="description" content="Rohit Acharya — one thing at a time. Site in progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Bengali:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --clay:#EBD9C3; --terracotta:#A9553A; --ink:#3A2A24; --thread:#2E3A6B; --cream:#F6EBDD; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--clay); color: var(--ink); font-family: "JetBrains Mono", ui-monospace, monospace;
+         display: grid; place-items: center; overflow: hidden; }
+  .edge { position: fixed; left: 0; right: 0; height: 22px; background: var(--terracotta); }
+  .edge.top { top: 0; } .edge.bottom { bottom: 0; }
+  .edge::after { content: ""; position: absolute; left: 0; right: 0; top: 10px; border-top: 2px dashed var(--cream); opacity: .8; }
+  main { text-align: center; padding: 0 16px; }
+  .name { font: 500 11px/1.4 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .bn { font-family: "Noto Serif Bengali", serif; letter-spacing: 0; text-transform: none; font-size: 14px; margin-left: .4em; color: var(--terracotta); }
+  h1 { font: italic 400 clamp(2.6rem, 8vw, 5.5rem)/1.05 "Instrument Serif", Georgia, serif; margin: .35em 0 .5em; }
+  svg { display: block; margin: 0 auto; width: min(420px, 80vw); height: 24px; overflow: visible; }
+  #stitch { stroke: var(--thread); stroke-width: 2.4; stroke-linecap: round; fill: none; stroke-dasharray: 9 6; }
+  #needle { fill: #B9B9C3; }
+  .status { margin-top: 1.6em; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+  @media (prefers-reduced-motion: reduce) { #needle { display: none; } }
+</style>
+</head>
+<body>
+  <div class="edge top" aria-hidden="true"></div>
+  <main>
+    <div class="name">Rohit Acharya <span class="bn">রোহিত</span></div>
+    <h1>One thing at a time.</h1>
+    <svg viewBox="0 0 420 24" aria-hidden="true">
+      <path id="stitch" d="M0 12 C 70 2, 140 22, 210 12 S 350 2, 420 12"/>
+      <circle id="needle" r="3.2" cx="0" cy="12"/>
+    </svg>
+    <p class="status">Being stitched together · in progress</p>
+  </main>
+  <div class="edge bottom" aria-hidden="true"></div>
+<script>
+  // The kantha thread sews itself across, one stitch at a time.
+  const path = document.getElementById('stitch'), needle = document.getElementById('needle');
+  const L = path.getTotalLength();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    const T = 6000;
+    const frame = t => {
+      const p = (t % (T + 1500)) / T, k = Math.min(1, p);
+      path.style.clipPath = `inset(0 ${(1 - k) * 100}% 0 0)`;
+      const pt = path.getPointAtLength(k * L);
+      needle.setAttribute('cx', pt.x);
+      needle.setAttribute('cy', pt.y + Math.sin(t / 120) * 3);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+</script>
+</body>
+</html>
